@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" class="card p-4 mx-auto" style="max-width:400px">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input class="form-control mb-2" name="name" placeholder="Name (for signup)">
+  <input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+  <input class="form-control mb-2" type="password" name="password" placeholder="Password" required>
+  <button class="btn btn-m mb-2" name="action" value="login">Login</button>
+  <button class="btn btn-g" name="action" value="signup">Signup</button>
+</form>
+{% endblock %}

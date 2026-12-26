@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="hidden" name="id" value="{{ e.id if e else '' }}">
+  <input type="hidden" name="old_image" value="{{ e.image if e else '' }}">
+  {% for n in ['name','brand','category','price','colour','sizes','desc_en','desc_mr'] %}
+  <input class="form-control mb-2" name="{{ n }}" placeholder="{{ n }}" value="{{ e[n] if e else '' }}" required>{% endfor %}
+  <input class="form-control mb-2" type="file" name="photo">
+  <button class="btn btn-m">Save</button>
+</form><hr>
+{% for p in products %}
+<div class="d-flex gap-2 mb-2"><span class="me-auto">{{ p.name }} ₹{{ p.price|int }}</span>
+  <a class="btn btn-g btn-sm" href="/admin?edit={{ p.id }}">Edit</a>
+  <form method="post" action="/admin/delete/{{ p.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <button class="btn btn-m btn-sm">Delete</button></form></div>
+{% endfor %}
+{% endblock %}

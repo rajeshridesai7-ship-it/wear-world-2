@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<div id="log" class="card p-3 mb-2"></div>
+<input id="m" class="form-control mb-2" placeholder="Ask about delivery, return, payment">
+<button id="b" class="btn btn-m">Send</button>
+<script>
+b.onclick = async () => {
+  const r = await fetch('/chatbot', {method:'POST',
+    headers:{'Content-Type':'application/json','X-CSRF':'{{ session.csrf }}'},
+    body: JSON.stringify({msg: m.value})});
+  const p = document.createElement('p'); p.textContent = (await r.json()).reply; log.append(p); m.value='';
+};
+</script>
+{% endblock %}

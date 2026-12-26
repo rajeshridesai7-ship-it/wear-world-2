@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="text-center p-4 mb-4 rounded btn-m">
+  <h1>wear world</h1>
+  <p>wear world Fashion: Top Branded Clothing</p>
+  <a class="btn btn-g" href="/shop">Shop Now</a>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+  {% for c in ['Men','Women','Kids'] %}
+  <a class="btn btn-g flex-fill" href="/shop?category={{ c }}">{{ c }}</a>
+  {% endfor %}
+</div>
+
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-6 col-md-3">
+    <div class="card h-100 p-2">
+      <img class="pic" src="{{ url_for('static', filename='uploads/' + (p.image or '')) }}" alt="{{ p.name }}">
+      <b>{{ p.name }}</b>
+      <span>{{ p.brand }} | ₹{{ p.price|int }}</span>
+      <a class="btn btn-m mt-auto" href="/product/{{ p.id }}">View</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

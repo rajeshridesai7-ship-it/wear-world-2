@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<form class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="q" placeholder="Search" value="{{ request.args.q }}"></div>
+  <div class="col-md-2"><select class="form-select" name="category"><option value="">Category</option>
+    {% for c in ['Men','Women','Kids'] %}<option {% if request.args.category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="colour"><option value="">Colour</option>
+    {% for c in colours %}<option>{{ c.colour }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="size"><option value="">Size</option>
+    {% for s in ['S','M','L','XL','FREE'] %}<option>{{ s }}</option>{% endfor %}</select></div>
+  <div class="col-md-1"><input class="form-control" type="number" name="max" placeholder="Max ₹"></div>
+  <div class="col-md-1"><button class="btn btn-m w-100">Go</button></div>
+</form>
+{% include "cards.html" %}
+{% endblock %}

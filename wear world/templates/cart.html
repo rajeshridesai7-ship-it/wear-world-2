@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h3>Cart</h3>
+{% for i in items %}
+<form method="post" class="d-flex gap-2 mb-2">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="key" value="{{ i.key }}">
+  <span class="me-auto">{{ i.p.name }} ({{ i.size }}) ₹{{ i.sub|int }}</span>
+  <input class="form-control w-25" type="number" name="qty" min="0" max="10" value="{{ i.qty }}">
+  <button class="btn btn-g">Update</button>
+</form>
+{% else %}<p>Cart is empty.</p>{% endfor %}
+{% if items %}
+<h4>Total: ₹{{ total|int }}</h4>
+<form method="post" action="/checkout">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% for n in ['name','phone','address','city','pincode'] %}<input class="form-control mb-2" name="{{ n }}" placeholder="{{ n|title }}" required>{% endfor %}
+  <select class="form-select mb-2" name="payment"><option value="COD">Cash on Delivery</option><option>UPI</option></select>
+  <p>UPI ID: <b>{{ upi }}</b></p>
+  <input class="form-control mb-2" name="upi_ref" placeholder="UPI transaction ID (only for UPI)">
+  <button class="btn btn-m">Place Order</button>
+</form>
+{% endif %}
+{% endblock %}

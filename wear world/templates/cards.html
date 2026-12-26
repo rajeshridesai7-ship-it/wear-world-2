@@ -1,0 +1,9 @@
+<div class="row g-3">
+{% for p in products %}
+  <div class="col-6 col-md-3"><div class="card h-100 p-2">
+    <img class="pic" src="{{ url_for('static', filename='uploads/' + (p.image or '')) }}" alt="{{ p.name }}">
+    <b>{{ p.name }}</b><span>{{ p.brand }} | ₹{{ p.price|int }}</span>
+    <a class="btn btn-m mt-auto" href="/product/{{ p.id }}">View</a>
+  </div></div>
+{% else %}<p>No products found.</p>{% endfor %}
+</div>

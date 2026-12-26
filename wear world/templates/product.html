@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<div class="row g-4">
+<div class="col-md-6"><img class="img-fluid w-100" src="{{ url_for('static', filename='uploads/' + (p.image or '')) }}" alt="{{ p.name }}"></div>
+<div class="col-md-6">
+  <h2>{{ p.name }}</h2><h4>₹{{ p.price|int }}</h4>
+  <p>{{ p.brand }} | {{ p.colour }}</p><p>{{ p.desc_en }}</p><p>{{ p.desc_mr }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <select class="form-select mb-3" name="size">{% for s in p.sizes.split(',') %}<option>{{ s }}</option>{% endfor %}</select>
+    <button class="btn btn-m" name="action" value="add">Add to Cart</button>
+    <button class="btn btn-g" name="action" value="buy">Buy Now</button>
+  </form>
+</div></div>
+{% endblock %}
